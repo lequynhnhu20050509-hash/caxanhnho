@@ -1,95 +1,814 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fan Website</title>
+    <title>Tử Du | Zi Yu - Full Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: url('background-image.jpg') no-repeat center center fixed;
-            background-size: cover;
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-color: #020617;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-sub: rgba(255, 255, 255, 0.6);
+            --ziyu-blue: #18B7F6;
+            --ziyu-purple: #666BCE;
+            --accent-glow: rgba(24, 183, 246, 0.3);
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+            --heart-pink: #FF6B9D;
         }
-        .container {
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            background: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .main-bg {
+            position: fixed;
+            inset: 0;
+            background: url('https://files.catbox.moe/ielie9.jpg') no-repeat center center;
+            background-size: cover;
+            z-index: -3;
+            filter: brightness(0.35) saturate(1.2);
+        }
+
+        .theme-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 100vh;
-            color: white;
-        }
-        .glass {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-        }
-        .section {
-            margin: 20px;
-            text-align: center;
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgb(0,0,0);
-            background-color: rgba(0,0,0,0.4);
-        }
-        .modal-content {
-            background-color: #fefefe;
-            margin: 15% auto;
-            padding: 20px;
-            border: 1px solid #888;
-            width: 80%;
-        }
-        .close {
-            color: #aaa;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
-        }
-        .close:hover,
-        .close:focus {
-            color: black;
-            text-decoration: none;
             cursor: pointer;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .theme-switch:hover { transform: scale(1.1); }
+        .theme-switch:active { transform: scale(0.9); }
+
+        .liquid-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--card-shadow);
+        }
+
+        .glass-btn {
+            width: 100%;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            cursor: pointer;
+        }
+
+        .glass-btn:hover {
+            transform: scale(1.02) translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 15px 30px var(--accent-glow);
+            border-color: var(--ziyu-blue);
+        }
+
+        .section-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .music-item, .film-item, .show-item, .magazine-item {
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .music-item:hover, .film-item:hover, .show-item:hover, .magazine-item:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--ziyu-blue);
+        }
+
+        .fact-item {
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .fact-item:hover {
+            background: rgba(102, 107, 206, 0.15);
+            border-color: var(--ziyu-purple);
+            transform: translateX(5px);
+        }
+
+        .fact-number {
+            min-width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--ziyu-purple), var(--ziyu-blue));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .profile-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+
+        .profile-info-row span:first-child {
+            color: var(--text-sub);
+        }
+
+        .profile-info-row span:last-child {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .social-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+            border-color: var(--ziyu-blue);
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .heart-decoration {
+            position: absolute;
+            font-size: 1.5rem;
+            color: var(--heart-pink);
+            opacity: 0.6;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(24, 183, 246, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(24, 183, 246, 0.6); }
+        }
+
+        .avatar-ring {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--ziyu-purple), var(--ziyu-blue));
+            color: white;
+            border-color: transparent;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-upcoming {
+            background: rgba(255, 107, 157, 0.2);
+            color: #FF6B9D;
+        }
+
+        .badge-aired {
+            background: rgba(24, 183, 246, 0.2);
+            color: #18B7F6;
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1);
+            clip-path: circle(150% at 50% 50%);
+        }
+
+        #loader.hidden {
+            clip-path: circle(0% at 50% 50%);
+        }
+
+        .scroll-container {
+            max-height: 70vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--ziyu-purple) transparent;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .scroll-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: var(--ziyu-purple);
+            border-radius: 3px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="glass">
-            <h1>Welcome to My Fan Site</h1>
-            <div class="section"><a href="#" onclick="document.getElementById('bioModal').style.display='block'">Bio Profile</a></div>
-            <div class="section"><a href="https://www.tiktok.com/user">TikTok</a></div>
-            <div class="section"><a href="https://www.douyin.com/user">Douyin</a></div>
-            <div class="section"><a href="https://weibo.com/user">Weibo</a></div>
-            <div class="section"><a href="https://official.tiktok.com">Official TikTok</a></div>
+
+    <div class="main-bg"></div>
+    
+    <div class="theme-switch" onclick="toggleTheme()">
+        <i id="theme-icon" class="fas fa-moon text-xl"></i>
+    </div>
+
+    <div id="loader">
+        <div class="loader-name font-bold text-4xl tracking-widest text-white mb-4" style="font-family: 'Montserrat';">TỬ DU</div>
+        <div class="w-48 h-1 bg-white/10 rounded-full overflow-hidden">
+            <div id="loader-bar" class="h-full bg-gradient-to-r from-purple-500 to-blue-400 w-0 transition-all duration-300"></div>
         </div>
     </div>
-    <div id="bioModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="document.getElementById('bioModal').style.display='none'">&times;</span>
-            <h2>Bio Information</h2>
-            <p>Your bio information goes here.</p>
+
+    <!-- Main Container -->
+    <div class="flex flex-col items-center px-4 py-8 pb-24">
+        
+        <!-- Hero Section -->
+        <div class="relative mb-8 mt-4">
+            <div class="heart-decoration" style="top: -20px; right: -10px; animation-delay: 0s;">💕</div>
+            <div class="heart-decoration" style="bottom: 0; left: -20px; animation-delay: 1s;">✨</div>
+            <div class="absolute -inset-6 bg-gradient-to-tr from-blue-400 via-purple-500 to-pink-400 rounded-full blur-2xl opacity-20"></div>
+            <div class="avatar-ring w-44 h-44 rounded-full border-4 border-white/20 overflow-hidden relative z-10 mx-auto">
+                <img src="ZIYU.jpg" alt="Zi Yu" class="w-full h-full object-cover">
+            </div>
         </div>
+
+        <h1 class="text-5xl font-black mb-1 tracking-tight" style="font-family: 'Montserrat';">Tử Du</h1>
+        <p class="text-lg font-medium tracking-[8px] uppercase text-gray-400 mb-2">梓渝 • Zi Yu</p>
+        <div class="flex items-center gap-3 mb-2">
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase" style="background: linear-gradient(135deg, var(--ziyu-purple), var(--ziyu-blue));">YUNI</span>
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-pink-500/20 text-pink-400">Cá Xanh Nhỏ</span>
+        </div>
+        <p class="text-sm text-gray-500 mb-8">@ziyu20020706</p>
+
+        <!-- Color Pills -->
+        <div class="flex items-center gap-3 mb-10">
+            <div class="w-8 h-8 rounded-full" style="background: #666BCE;"></div>
+            <div class="w-8 h-8 rounded-full" style="background: #18B7F6;"></div>
+            <div class="w-8 h-8 rounded-full" style="background: #D7EEF6;"></div>
+            <span class="text-xs text-gray-400 ml-2">#TinhDu</span>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex flex-col gap-4 w-full max-w-md mb-8">
+            <button onclick="showTab('fan')" class="glass-btn !justify-start !p-6 !rounded-2xl !mb-0 group">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center mr-4 shadow-lg group-hover:scale-110 transition-transform">
+                    <i class="fas fa-heart text-white text-xl"></i>
+                </div>
+                <div class="flex-1 text-left">
+                    <div class="font-bold text-lg">Tài Khoản Fan</div>
+                    <div class="text-xs text-gray-400">Cá Xanh Nhỏ & YUNI</div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400 group-hover:translate-x-2 transition-transform"></i>
+            </button>
+
+            <button onclick="showTab('social')" class="glass-btn !justify-start !p-6 !rounded-2xl !mb-0 group">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mr-4 shadow-lg group-hover:scale-110 transition-transform">
+                    <i class="fas fa-share-alt text-white text-xl"></i>
+                </div>
+                <div class="flex-1 text-left">
+                    <div class="font-bold text-lg">Mạng Xã Hội Của Du</div>
+                    <div class="text-xs text-gray-400">Weibo, Douyin, TikTok, Instagram</div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400 group-hover:translate-x-2 transition-transform"></i>
+            </button>
+
+            <button onclick="showTab('info')" class="glass-btn !justify-start !p-6 !rounded-2xl !mb-0 group">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-500 flex items-center justify-center mr-4 shadow-lg group-hover:scale-110 transition-transform">
+                    <i class="fas fa-user-astronaut text-white text-xl"></i>
+                </div>
+                <div class="flex-1 text-left">
+                    <div class="font-bold text-lg">Thông Tin & Facts</div>
+                    <div class="text-xs text-gray-400">Profile, Nhạc, Phim, 33 Facts</div>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400 group-hover:translate-x-2 transition-transform"></i>
+            </button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="w-full max-w-lg">
+            
+            <!-- Fan Account Tab -->
+            <div id="tab-fan" class="tab-content active">
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i style="background: linear-gradient(135deg, #FF6B9D, #C44569);"><i class="fas fa-heart"></i></i>
+                        𝐓À𝐈 𝐊𝐇𝐎Ả𝐍 𝐂Ủ𝐀 𝐂Á 𝐗𝐀𝐍𝐇 𝐍𝐇Ỏ
+                    </h2>
+                    
+                    <a href="https://www.tiktok.com/@caxanhhnho" target="_blank" class="social-link">
+                        <div class="social-icon" style="background: linear-gradient(135deg, #00f2ea, #ff0050);">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">TikTok</div>
+                            <div class="text-xs text-gray-400">@caxanhhnho</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="section-card" style="background: linear-gradient(135deg, rgba(255,107,157,0.1), rgba(102,107,206,0.1));">
+                    <div class="text-center py-4">
+                        <div class="text-4xl mb-3">💕</div>
+                        <h3 class="text-xl font-bold mb-2">Chào Baby!</h3>
+                        <p class="text-sm text-gray-400">Cảm ơn các bạn đã luôn ủng hộ Tử Du</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Tab -->
+            <div id="tab-social" class="tab-content">
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i style="background: linear-gradient(135deg, var(--ziyu-purple), var(--ziyu-blue));"><i class="fas fa-share-alt"></i></i>
+                        𝐌Ạ𝐍𝐆 𝐗Ã 𝐇Ộ𝐈 𝐂Ủ𝐀 𝐓Ử 𝐃𝐔
+                    </h2>
+                    
+                    <a href="https://weibo.com/u/7352202247" target="_blank" class="social-link">
+                        <div class="social-icon" style="background: linear-gradient(135deg, #FF6B6B, #FF8E53);">
+                            <i class="fas fa-weibo"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Weibo</div>
+                            <div class="text-xs text-gray-400">@ziyu20020706</div>
+                        </div>
+                    </a>
+
+                    <a href="https://v.douyin.com/eMM8ky2/" target="_blank" class="social-link">
+                        <div class="social-icon" style="background: linear-gradient(135deg, #2a2a2a, #1a1a1a);">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Douyin</div>
+                            <div class="text-xs text-gray-400">Kênh chính thức</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.instagram.com/ziyu20020706" target="_blank" class="social-link">
+                        <div class="social-icon" style="background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737);">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Instagram</div>
+                            <div class="text-xs text-gray-400">@ziyu20020706</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@ziyu_0706" target="_blank" class="social-link">
+                        <div class="social-icon" style="background: linear-gradient(135deg, #00f2ea, #ff0050);">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">TikTok</div>
+                            <div class="text-xs text-gray-400">@ziyu_0706</div>
+                        </div>
+                    </a>
+
+                    <a href="https://m.oasis.weibo.cn/v1/h5/share?uid=7352202247" target="_blank" class="social-link">
+                        <div class="social-icon" style="background: rgba(255,255,255,0.1);">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Ốc đảo</div>
+                            <div class="text-xs text-gray-400">Nền tảng chia sẻ</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.xiaohongshu.com/.../5b289f534eacab2893f68dbe" target="_blank" class="social-link">
+                        <div class="social-icon" style="background: #FF2442;">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold">Tiểu hồng thư</div>
+                            <div class="text-xs text-gray-400">Xiaohongshu</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Info & Facts Tab -->
+            <div id="tab-info" class="tab-content">
+                
+                <!-- Profile Section -->
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i style="background: linear-gradient(135deg, var(--ziyu-purple), var(--ziyu-blue));"><i class="fas fa-id-card"></i></i>
+                        𝐏𝐑𝐎𝐅𝐈𝐋𝐄
+                    </h2>
+                    
+                    <div class="profile-info-row">
+                        <span>Tên thật</span>
+                        <span>Trịnh Bằng • 郑朋</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span>Nghệ danh</span>
+                        <span>Tử Du</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span>Ngày sinh</span>
+                        <span>06/07/2002</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span>Tuổi</span>
+                        <span>23 tuổi</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span>Quốc tịch</span>
+                        <span>🇨🇳 Trung Quốc</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span>Nơi sinh</span>
+                        <span>Liên Vân Cảng, Giang Tô</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span>Chiều cao</span>
+                        <span>1m80</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span>Công ty</span>
+                        <span style="color: var(--ziyu-blue);">Thuỵ Hạc Entertainment</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span>Fandom</span>
+                        <span style="color: var(--heart-pink);">YUNI 💕</span>
+                    </div>
+                    
+                    <div class="mt-4 p-4 rounded-xl" style="background: linear-gradient(135deg, rgba(102,107,206,0.2), rgba(24,183,246,0.2)); border: 1px solid rgba(255,255,255,0.1);">
+                        <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Giải thưởng</p>
+                        <p class="font-semibold">🏆 Nam sĩ tiềm năng hằng năm | SHIMO (22.10.2021)</p>
+                    </div>
+                </div>
+
+                <!-- Facts Section -->
+                <div class="section-card scroll-container" style="max-height: 500px;">
+                    <h2 class="section-title">
+                        <i style="background: linear-gradient(135deg, #FF6B9D, #C44569);"><i class="fas fa-star"></i></i>
+                        𝐍𝐇Ữ𝐍𝐆 𝐅𝐀𝐂𝐓 𝐕Ề 𝐓Ử 𝐃𝐔
+                        <span class="text-sm font-normal text-gray-400 ml-2">(33 facts)</span>
+                    </h2>
+                    
+                    <div id="facts-container"></div>
+                </div>
+
+                <!-- Music Section -->
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i style="background: linear-gradient(135deg, var(--ziyu-blue), #0EA5E9);"><i class="fas fa-compact-disc"></i></i>
+                        𝐂𝐀 𝐊𝐇Ú𝐂 𝐒𝐎𝐋𝐎
+                    </h2>
+                    
+                    <div class="music-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="font-semibold">Bạn Vẫn Ổn Chứ?</div>
+                            <span class="badge badge-aired">15.05.2024</span>
+                        </div>
+                        <a href="https://youtu.be/8mG93DKkRk8" target="_blank" class="text-sm text-blue-400 hover:underline">
+                            <i class="fab fa-youtube mr-1"></i> Xem MV
+                        </a>
+                    </div>
+
+                    <div class="music-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="font-semibold">Kiss Me, and?</div>
+                            <span class="badge badge-aired">17.04.2025</span>
+                        </div>
+                        <a href="https://youtu.be/_xLSZPGNe0M" target="_blank" class="text-sm text-blue-400 hover:underline">
+                            <i class="fab fa-youtube mr-1"></i> Xem MV
+                        </a>
+                    </div>
+
+                    <div class="music-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="font-semibold">Call Me</div>
+                            <span class="badge badge-aired">14.05.2025</span>
+                        </div>
+                        <a href="https://youtu.be/LP9wo6Wft7o" target="_blank" class="text-sm text-blue-400 hover:underline">
+                            <i class="fab fa-youtube mr-1"></i> Xem MV
+                        </a>
+                    </div>
+
+                    <div class="music-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="font-semibold">Tự Do Nở Rộ</div>
+                            <span class="badge badge-aired">15.06.2025</span>
+                        </div>
+                        <a href="https://youtu.be/kIqCjB0xHjA" target="_blank" class="text-sm text-blue-400 hover:underline">
+                            <i class="fab fa-youtube mr-1"></i> Xem MV
+                        </a>
+                    </div>
+
+                    <div class="music-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="font-semibold">Người Ôm Lấy Bạn</div>
+                            <span class="badge badge-aired">06.07.2025</span>
+                        </div>
+                        <a href="https://youtu.be/4cldcyau2YU" target="_blank" class="text-sm text-blue-400 hover:underline">
+                            <i class="fab fa-youtube mr-1"></i> Xem MV
+                        </a>
+                    </div>
+
+                    <div class="music-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="font-semibold">Tinh Cầu Đom Đóm</div>
+                            <span class="badge badge-aired">24.07.2025</span>
+                        </div>
+                        <a href="https://youtu.be/ORMvsRZIrK8" target="_blank" class="text-sm text-blue-400 hover:underline">
+                            <i class="fab fa-youtube mr-1"></i> Xem MV
+                        </a>
+                    </div>
+
+                    <div class="music-item">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="font-semibold">Sa Lầy</div>
+                            <span class="badge badge-aired">13.08.2025</span>
+                        </div>
+                        <a href="https://youtu.be/rTi9fuqDtfw" target="_blank" class="text-sm text-blue-400 hover:underline">
+                            <i class="fab fa-youtube mr-1"></i> Xem MV
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Film Section -->
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i style="background: rgba(255,107,157,0.2); color: #FF6B9D;"><i class="fas fa-film"></i></i>
+                        𝐏𝐇𝐈𝐌 ĐÃ 𝐏𝐇ÁT 𝐒Ó𝐍𝐆
+                    </h2>
+                    
+                    <div class="film-item">
+                        <div class="font-semibold mb-1">《Nghịch Ái》</div>
+                        <p class="text-sm text-gray-400">Vai: <span style="color: var(--ziyu-blue);">Ngô Sở Uý</span></p>
+                    </div>
+
+                    <div class="film-item">
+                        <div class="font-semibold mb-1">《Tướng quân tại hạ》</div>
+                        <p class="text-sm text-gray-400">Vai: <span style="color: var(--ziyu-blue);">Tiêu Bán</span></p>
+                    </div>
+
+                    <div class="film-item">
+                        <div class="font-semibold mb-1">《Thư ký Đoạn sao thế?》</div>
+                        <p class="text-sm text-gray-400">Vai: <span style="color: var(--ziyu-blue);">Đoạn Cảnh Trạch</span></p>
+                    </div>
+
+                    <div class="film-item">
+                        <div class="font-semibold mb-1">《Người lạ trong gương》</div>
+                        <p class="text-sm text-gray-400">Vai: <span style="color: var(--ziyu-blue);">Lệ Vân Đình</span></p>
+                    </div>
+
+                    <div class="film-item">
+                        <div class="font-semibold mb-1">《Hôn em khi sương mù tan》</div>
+                        <p class="text-sm text-gray-400">Vai: <span style="color: var(--ziyu-blue);">Thẩm Bất Phàm</span></p>
+                    </div>
+                </div>
+
+                <!-- Magazine Section -->
+                <div class="section-card">
+                    <h2 class="section-title">
+                        <i style="background: rgba(102,107,206,0.3); color: #A5B4FC;"><i class="fas fa-book"></i></i>
+                        𝐓Ạ𝐏 𝐂𝐇Í
+                    </h2>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 bg-white/5 rounded-xl text-center">
+                            <div class="font-semibold text-sm">谜宫</div>
+                            <div class="text-xs text-gray-400">09.2020</div>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl text-center">
+                            <div class="font-semibold text-sm">EASY</div>
+                            <div class="text-xs text-gray-400">09.2020</div>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl text-center">
+                            <div class="font-semibold text-sm">SHIMO</div>
+                            <div class="text-xs text-gray-400">06.08.2021</div>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl text-center">
+                            <div class="font-semibold text-sm">ViVi</div>
+                            <div class="text-xs text-gray-400">06.07.2021</div>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl text-center">
+                            <div class="font-semibold text-sm">Men's Uno</div>
+                            <div class="text-xs text-gray-400">02.08.2025</div>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl text-center">
+                            <div class="font-semibold text-sm">Power Circles</div>
+                            <div class="text-xs text-gray-400">13.08.2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="mt-16 text-xs tracking-[4px] uppercase opacity-30 hover:opacity-100 transition-opacity text-center">
+            <p>Made with 💕 by Cá Xanhh Nhỏ</p>
+            <p class="mt-1">Tử Du • Zi Yu © 2026</p>
+        </footer>
     </div>
+
     <script>
-        // Close the modal when the user clicks anywhere outside of it
-        window.onclick = function(event) {
-            const modal = document.getElementById('bioModal');
-            if (event.target == modal) {
-                modal.style.display = "none";
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-moon text-xl';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun text-xl text-yellow-500';
             }
-        };
+        }
+
+        // Tab Navigation
+        function showTab(tabName) {
+            // Remove active from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active to selected tab
+            document.querySelector(`[onclick="showTab('${tabName}')"]`).classList.add('active');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+        }
+
+        // Facts Data - All 33 Facts
+        const facts = [
+            "Khi ký tên sẽ vẽ một trái tim ở góc dưới cùng bên phải.",
+            "Màu sắc yêu thích nhất là màu đen.",
+            "Bộ phim yêu thích nhất là «Green book».",
+            "Nhân vật hoạt hình yêu thích nhất là Natsu Dragneel.",
+            "Trời bắt đầu trở lạnh sẽ liền mặc quần giữ nhiệt.",
+            "Người sợ độ cao tuyệt đối sẽ không thử những trò chơi thể thao mạo hiểm.",
+            "Muốn đặt tên cho thú cưng là Cầu Cầu.",
+            "Muốn có siêu năng lực không mệt mỏi.",
+            "Biết thắt cà vạt cho bản thân.",
+            "Có thể làm mì trứng cà chua (còn cho thêm 5 cuộn thịt bò).",
+            "Trên mặt có hai nốt ruồi cực kỳ đối xứng nhau.",
+            "Điệu cười rất sảng khoái.",
+            "Giữa việc để mái suôn mượt và để lộ trán chính là như hai người khác nhau, có sự tương phản rất lớn.",
+            "Ba dụng cụ cần thiết khi ở đảo hoang là: ga trải giường, vỏ chăn.",
+            "Dường như khẩu trang thường đeo là khẩu trang trẻ em (kiểu là mặt nhỏ ấy).",
+            "Vào ngày 521 đã nhuộm tóc màu hạt dẻ, trở thành Du hạt dẻ. Đây là lần đầu tiên nhuộm tóc khi chưa đầy 18 tuổi.",
+            "Thích vịt, có con vịt cổ vũ trên cặp sách, trên mỗi đầu đôi giày đều có đầu và mông vịt Donald, tần suất và tỷ lệ vịt con xuất hiện sẽ khiến người ta cảm giác rằng cậu ấy là vua của đất nước vịt.",
+            "Có nhiều áo sơ mi nhăn với đủ loại màu sắc và hoạ tiết.",
+            "Thanh âm khi nói chuyện và khuôn mặt rất trái ngược nhau.",
+            "Từng đắp mặt nạ và chạy băng băng đi làm, còn bị camera của nhãn cầu ghi hình lại, khi video được đăng tải lên thì mọi người đều hỏi đứa nhỏ đắp mặt nạ với mái tóc bay bay đó là ai.",
+            "Cảm thấy ảnh tự sướng của mình không đẹp.",
+            "Thích ăn kẹo vị nho, và đồng thời không bị sâu răng.",
+            "Ăn nhiều nhưng không béo.",
+            "Thích khoác vai người khác.",
+            "Kỹ năng cá nhân của dây thanh quản là bắt chước giọng chuột Mickey.",
+            "Sẽ thu thập những bức thư do người hâm mộ viết.",
+            "Khi bay từ Trường Sa đến Bắc Kinh vì cúi chào người hâm mộ, Tử Du đã suýt chút nữa bị ngã.",
+            "Rất có ý thức trong việc quản lý hình tượng, đang ngồi trong góc ăn đồ ăn bỗng nhiên phát hiện ra người hâm mộ thì lập tức lùi lại và bỏ chạy. Sau đó khi ăn xong, giả vờ như chưa có chuyện gì, nở một nụ cười rất ngọt ngào rồi vẫy vẫy tay với người hâm mộ.",
+            "Thích ăn mì lạnh và bún ốc.",
+            "Nhà có bốn người: Bố, mẹ, em trai (kém một tuổi) và Tử Du.",
+            "Không thích ăn nhất là rau mùi, vì lúc nhỏ bị dị ứng.",
+            "Có thể ăn thịt nội tạng như gan lợn, ruột vịt, gan vịt... nhưng không thể ăn ruột lợn.",
+            "Mỗi ngày không ăn một quả trứng sẽ thấy khó chịu, vì lúc nhỏ mỗi buổi sáng bà thường hay cho anh nên đã hình thành thói quen."
+        ];
+
+        // Render Facts
+        const factsContainer = document.getElementById('facts-container');
+        facts.forEach((fact, index) => {
+            const factEl = document.createElement('div');
+            factEl.className = 'fact-item';
+            factEl.innerHTML = `
+                <div class="fact-number">${index + 1}</div>
+                <div class="flex-1 text-sm leading-relaxed">${fact}</div>
+            `;
+            factsContainer.appendChild(factEl);
+        });
+
+        // Loader Animation
+        window.addEventListener('load', () => {
+            let progress = 0;
+            const bar = document.getElementById('loader-bar');
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                bar.style.width = progress + '%';
+                
+                if (progress === 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('loader').classList.add('hidden');
+                    }, 400);
+                }
+            }, 100);
+        });
     </script>
 </body>
 </html>
